@@ -60,10 +60,13 @@ final class Convert extends \NeutrinoAPISDK\Client
      *
      * A currency and unit conversion tool
      */
-    public function get(\NeutrinoAPISDK\GetParams\Convert $params): \NeutrinoAPISDK\DTOs\ConvertResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\Convert\Get $query = null): \NeutrinoAPISDK\DTOs\ConvertResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\ConvertResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

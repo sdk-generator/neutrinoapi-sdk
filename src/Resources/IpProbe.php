@@ -60,10 +60,13 @@ final class IpProbe extends \NeutrinoAPISDK\Client
      *
      * Execute a realtime network probe against an IPv4 or IPv6 address
      */
-    public function get(\NeutrinoAPISDK\GetParams\IpProbe $params): \NeutrinoAPISDK\DTOs\IP\Probe\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\IpProbe\Get $query = null): \NeutrinoAPISDK\DTOs\IP\Probe\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\IP\Probe\Response|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

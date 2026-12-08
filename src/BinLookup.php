@@ -12,8 +12,8 @@ final class BinLookup extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Perform a BIN (Bank Identification Number) or IIN (Issuer Identification Number) lookup
      */
-    public static function get(\NeutrinoAPISDK\GetParams\BinLookup $params): \NeutrinoAPISDK\DTOs\BINLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\BinLookup\Get $query = null): \NeutrinoAPISDK\DTOs\BINLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\BinLookup::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\BinLookup::class)->get($query);
     }
 }

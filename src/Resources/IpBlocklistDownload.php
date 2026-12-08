@@ -60,10 +60,10 @@ final class IpBlocklistDownload extends \NeutrinoAPISDK\Client
      *
      * This API is a direct feed to our IP blocklist data
      */
-    public function get(?\NeutrinoAPISDK\GetParams\IpBlocklistDownload $params = null): string|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\IpBlocklistDownload\Get $query = null): string|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var string|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

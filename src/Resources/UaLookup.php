@@ -60,10 +60,13 @@ final class UaLookup extends \NeutrinoAPISDK\Client
      *
      * Parse, validate and get detailed user-agent information from a user agent string or from client hints
      */
-    public function get(\NeutrinoAPISDK\GetParams\UaLookup $params): \NeutrinoAPISDK\DTOs\UALookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\UaLookup\Get $query = null): \NeutrinoAPISDK\DTOs\UALookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\UALookupResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

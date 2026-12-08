@@ -60,10 +60,13 @@ final class IpBlocklist extends \NeutrinoAPISDK\Client
      *
      * The IP Blocklist API will detect potentially malicious or dangerous IP addresses
      */
-    public function get(\NeutrinoAPISDK\GetParams\IpBlocklist $params): \NeutrinoAPISDK\DTOs\IP\Blocklist\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\IpBlocklist\Get $query = null): \NeutrinoAPISDK\DTOs\IP\Blocklist\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\IP\Blocklist\Response|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

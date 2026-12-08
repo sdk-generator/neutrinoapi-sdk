@@ -6,7 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use NeutrinoAPISDK\Configuration;
 use NeutrinoAPISDK\NeutrinoAPISDK;
-use NeutrinoAPISDK\GetParams\EmailValidate as EmailParams;
+use NeutrinoAPISDK\Params\Query\EmailValidate\Get as EmailParams;
 use NeutrinoAPISDK\EmailValidate;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
@@ -17,6 +17,6 @@ $configuration->securityCredentials = new SecurityCredentials([
 ]);
 NeutrinoAPISDK::configure($configuration);
 
-$result = EmailValidate::get(new EmailParams((object) ['email' => 'someone@example.com', 'fixTypos' => true]));
+$result = EmailValidate::get(new EmailParams(email: 'someone@example.com', fixTypos: true));
 
 echo json_encode($result), "\n";

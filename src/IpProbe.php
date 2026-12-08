@@ -12,8 +12,8 @@ final class IpProbe extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Execute a realtime network probe against an IPv4 or IPv6 address
      */
-    public static function get(\NeutrinoAPISDK\GetParams\IpProbe $params): \NeutrinoAPISDK\DTOs\IP\Probe\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\IpProbe\Get $query = null): \NeutrinoAPISDK\DTOs\IP\Probe\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\IpProbe::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\IpProbe::class)->get($query);
     }
 }

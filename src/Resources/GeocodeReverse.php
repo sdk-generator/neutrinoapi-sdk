@@ -60,10 +60,13 @@ final class GeocodeReverse extends \NeutrinoAPISDK\Client
      *
      * Convert a geographic coordinate (latitude and longitude) into a real world address
      */
-    public function get(\NeutrinoAPISDK\GetParams\GeocodeReverse $params): \NeutrinoAPISDK\DTOs\GeocodeReverseResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\GeocodeReverse\Get $query = null): \NeutrinoAPISDK\DTOs\GeocodeReverseResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\GeocodeReverseResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

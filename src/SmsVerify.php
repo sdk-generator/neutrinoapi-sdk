@@ -12,8 +12,8 @@ final class SmsVerify extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Send a unique security code to any mobile device via SMS
      */
-    public static function post(\NeutrinoAPISDK\Requests\SmsVerify\Post $payload): \NeutrinoAPISDK\DTOs\SMSVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function post(\NeutrinoAPISDK\Bodies\Form\SmsVerify\Post $body): \NeutrinoAPISDK\DTOs\SMSVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\SmsVerify::class)->post($payload);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\SmsVerify::class)->post($body);
     }
 }

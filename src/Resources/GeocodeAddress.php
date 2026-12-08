@@ -60,10 +60,10 @@ final class GeocodeAddress extends \NeutrinoAPISDK\Client
      *
      * Geocode an address, partial address or just the name of a place
      */
-    public function get(?\NeutrinoAPISDK\GetParams\GeocodeAddress $params = null): \NeutrinoAPISDK\DTOs\GeocodeAddressResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\GeocodeAddress\Get $query = null): \NeutrinoAPISDK\DTOs\GeocodeAddressResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var \NeutrinoAPISDK\DTOs\GeocodeAddressResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

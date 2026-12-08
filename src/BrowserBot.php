@@ -12,8 +12,8 @@ final class BrowserBot extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Browser bot can extract content, interact with keyboard and mouse events, and execute JavaScript on a website
      */
-    public static function post(\NeutrinoAPISDK\Requests\BrowserBot\Post $payload): \NeutrinoAPISDK\DTOs\BrowserBotResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function post(\NeutrinoAPISDK\Bodies\Form\BrowserBot\Post $body): \NeutrinoAPISDK\DTOs\BrowserBotResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\BrowserBot::class)->post($payload);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\BrowserBot::class)->post($body);
     }
 }

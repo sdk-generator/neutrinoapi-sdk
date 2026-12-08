@@ -60,10 +60,13 @@ final class UrlInfo extends \NeutrinoAPISDK\Client
      *
      * Parse, analyze and retrieve content from the supplied URL
      */
-    public function get(\NeutrinoAPISDK\GetParams\UrlInfo $params): \NeutrinoAPISDK\DTOs\URLInfoResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\UrlInfo\Get $query = null): \NeutrinoAPISDK\DTOs\URLInfoResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\URLInfoResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }
