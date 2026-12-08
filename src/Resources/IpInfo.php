@@ -60,10 +60,13 @@ final class IpInfo extends \NeutrinoAPISDK\Client
      *
      * Get location information about an IP address and do reverse DNS (PTR) lookups
      */
-    public function get(\NeutrinoAPISDK\GetParams\IpInfo $params): \NeutrinoAPISDK\DTOs\IP\Info\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\IpInfo\Get $query = null): \NeutrinoAPISDK\DTOs\IP\Info\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\IP\Info\Response|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

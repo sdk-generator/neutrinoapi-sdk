@@ -12,8 +12,8 @@ final class ImageWatermark extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Watermark one image with another image
      */
-    public static function post(\NeutrinoAPISDK\Requests\ImageWatermark\Post $payload): string|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function post(\NeutrinoAPISDK\Bodies\Form\ImageWatermark\Post $body): string|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\ImageWatermark::class)->post($payload);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\ImageWatermark::class)->post($body);
     }
 }

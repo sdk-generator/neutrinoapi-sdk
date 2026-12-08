@@ -60,10 +60,13 @@ final class VerifySecurityCode extends \NeutrinoAPISDK\Client
      *
      * Check if a security code sent via SMS Verify or Phone Verify is valid
      */
-    public function get(\NeutrinoAPISDK\GetParams\VerifySecurityCode $params): \NeutrinoAPISDK\DTOs\VerifySecurityCodeResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\VerifySecurityCode\Get $query = null): \NeutrinoAPISDK\DTOs\VerifySecurityCodeResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\VerifySecurityCodeResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

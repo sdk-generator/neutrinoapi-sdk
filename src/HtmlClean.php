@@ -12,8 +12,8 @@ final class HtmlClean extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Clean and sanitize untrusted HTML
      */
-    public static function post(\NeutrinoAPISDK\Requests\HtmlClean\Post $payload): string|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function post(\NeutrinoAPISDK\Bodies\Form\HtmlClean\Post $body): string|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\HtmlClean::class)->post($payload);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\HtmlClean::class)->post($body);
     }
 }

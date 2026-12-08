@@ -60,10 +60,13 @@ final class BinLookup extends \NeutrinoAPISDK\Client
      *
      * Perform a BIN (Bank Identification Number) or IIN (Issuer Identification Number) lookup
      */
-    public function get(\NeutrinoAPISDK\GetParams\BinLookup $params): \NeutrinoAPISDK\DTOs\BINLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\BinLookup\Get $query = null): \NeutrinoAPISDK\DTOs\BINLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\BINLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

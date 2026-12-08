@@ -60,10 +60,13 @@ final class EmailVerify extends \NeutrinoAPISDK\Client
      *
      * SMTP based email address verification
      */
-    public function get(\NeutrinoAPISDK\GetParams\EmailVerify $params): \NeutrinoAPISDK\DTOs\EmailVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\EmailVerify\Get $query = null): \NeutrinoAPISDK\DTOs\EmailVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\EmailVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

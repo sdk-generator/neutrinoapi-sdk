@@ -54,9 +54,6 @@ final class BrowserBot extends \NeutrinoAPISDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'exec' => 'multi',
-        ],
     ];
 
     /**
@@ -64,10 +61,10 @@ final class BrowserBot extends \NeutrinoAPISDK\Client
      *
      * Browser bot can extract content, interact with keyboard and mouse events, and execute JavaScript on a website
      */
-    public function post(\NeutrinoAPISDK\Requests\BrowserBot\Post $payload): \NeutrinoAPISDK\DTOs\BrowserBotResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function post(\NeutrinoAPISDK\Bodies\Form\BrowserBot\Post $body): \NeutrinoAPISDK\DTOs\BrowserBotResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var \NeutrinoAPISDK\DTOs\BrowserBotResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

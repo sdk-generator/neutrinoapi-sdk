@@ -12,8 +12,8 @@ final class GeocodeReverse extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Convert a geographic coordinate (latitude and longitude) into a real world address
      */
-    public static function get(\NeutrinoAPISDK\GetParams\GeocodeReverse $params): \NeutrinoAPISDK\DTOs\GeocodeReverseResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\GeocodeReverse\Get $query = null): \NeutrinoAPISDK\DTOs\GeocodeReverseResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\GeocodeReverse::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\GeocodeReverse::class)->get($query);
     }
 }

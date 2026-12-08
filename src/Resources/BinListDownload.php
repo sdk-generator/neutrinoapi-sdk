@@ -60,10 +60,10 @@ final class BinListDownload extends \NeutrinoAPISDK\Client
      *
      * Download our entire BIN database for direct use on your own systems
      */
-    public function get(?\NeutrinoAPISDK\GetParams\BinListDownload $params = null): string|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\BinListDownload\Get $query = null): string|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var string|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

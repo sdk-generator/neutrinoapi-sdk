@@ -61,10 +61,10 @@ final class PhoneVerify extends \NeutrinoAPISDK\Client
      *
      * Make an automated call to any valid phone number and playback a unique security code
      */
-    public function post(\NeutrinoAPISDK\Requests\PhoneVerify\Post $payload): \NeutrinoAPISDK\DTOs\Phone\Verify\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public function post(\NeutrinoAPISDK\Bodies\Form\PhoneVerify\Post $body): \NeutrinoAPISDK\DTOs\Phone\Verify\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var \NeutrinoAPISDK\DTOs\Phone\Verify\Response|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

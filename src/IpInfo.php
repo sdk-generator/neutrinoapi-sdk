@@ -12,8 +12,8 @@ final class IpInfo extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Get location information about an IP address and do reverse DNS (PTR) lookups
      */
-    public static function get(\NeutrinoAPISDK\GetParams\IpInfo $params): \NeutrinoAPISDK\DTOs\IP\Info\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\IpInfo\Get $query = null): \NeutrinoAPISDK\DTOs\IP\Info\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\IpInfo::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\IpInfo::class)->get($query);
     }
 }

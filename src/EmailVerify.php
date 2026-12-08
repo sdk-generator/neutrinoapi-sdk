@@ -12,8 +12,8 @@ final class EmailVerify extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * SMTP based email address verification
      */
-    public static function get(\NeutrinoAPISDK\GetParams\EmailVerify $params): \NeutrinoAPISDK\DTOs\EmailVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\EmailVerify\Get $query = null): \NeutrinoAPISDK\DTOs\EmailVerifyResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\EmailVerify::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\EmailVerify::class)->get($query);
     }
 }

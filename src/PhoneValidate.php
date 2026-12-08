@@ -12,8 +12,8 @@ final class PhoneValidate extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Parse, validate and get location information about a phone number
      */
-    public static function get(\NeutrinoAPISDK\GetParams\PhoneValidate $params): \NeutrinoAPISDK\DTOs\Phone\Validate\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\PhoneValidate\Get $query = null): \NeutrinoAPISDK\DTOs\Phone\Validate\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\PhoneValidate::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\PhoneValidate::class)->get($query);
     }
 }

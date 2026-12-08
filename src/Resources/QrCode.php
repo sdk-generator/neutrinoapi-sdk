@@ -61,10 +61,10 @@ final class QrCode extends \NeutrinoAPISDK\Client
      *
      * Generate a QR code as a PNG image
      */
-    public function post(\NeutrinoAPISDK\Requests\QrCode\Post $payload): string|\NeutrinoAPISDK\DTOs\APIError|null
+    public function post(\NeutrinoAPISDK\Bodies\Form\QrCode\Post $body): string|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var string|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

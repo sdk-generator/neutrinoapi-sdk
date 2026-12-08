@@ -60,10 +60,13 @@ final class PhoneValidate extends \NeutrinoAPISDK\Client
      *
      * Parse, validate and get location information about a phone number
      */
-    public function get(\NeutrinoAPISDK\GetParams\PhoneValidate $params): \NeutrinoAPISDK\DTOs\Phone\Validate\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\PhoneValidate\Get $query = null): \NeutrinoAPISDK\DTOs\Phone\Validate\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\Phone\Validate\Response|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

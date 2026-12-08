@@ -61,10 +61,10 @@ final class PhonePlayback extends \NeutrinoAPISDK\Client
      *
      * Make an automated call to any valid phone number and playback an audio message
      */
-    public function post(\NeutrinoAPISDK\Requests\PhonePlayback\Post $payload): \NeutrinoAPISDK\DTOs\Phone\Playback\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public function post(\NeutrinoAPISDK\Bodies\Form\PhonePlayback\Post $body): \NeutrinoAPISDK\DTOs\Phone\Playback\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var \NeutrinoAPISDK\DTOs\Phone\Playback\Response|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

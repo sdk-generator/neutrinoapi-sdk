@@ -12,8 +12,8 @@ final class EmailValidate extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Parse, validate and clean an email address
      */
-    public static function get(\NeutrinoAPISDK\GetParams\EmailValidate $params): \NeutrinoAPISDK\DTOs\EmailValidateResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\EmailValidate\Get $query = null): \NeutrinoAPISDK\DTOs\EmailValidateResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\EmailValidate::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\EmailValidate::class)->get($query);
     }
 }

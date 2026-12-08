@@ -60,10 +60,13 @@ final class EmailValidate extends \NeutrinoAPISDK\Client
      *
      * Parse, validate and clean an email address
      */
-    public function get(\NeutrinoAPISDK\GetParams\EmailValidate $params): \NeutrinoAPISDK\DTOs\EmailValidateResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\EmailValidate\Get $query = null): \NeutrinoAPISDK\DTOs\EmailValidateResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\EmailValidateResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

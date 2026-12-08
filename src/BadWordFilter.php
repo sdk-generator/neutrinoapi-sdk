@@ -12,8 +12,8 @@ final class BadWordFilter extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Detect bad words, swear words and profanity in a given text
      */
-    public static function post(\NeutrinoAPISDK\Requests\BadWordFilter\Post $payload): \NeutrinoAPISDK\DTOs\BadWordFilterResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function post(\NeutrinoAPISDK\Bodies\Form\BadWordFilter\Post $body): \NeutrinoAPISDK\DTOs\BadWordFilterResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\BadWordFilter::class)->post($payload);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\BadWordFilter::class)->post($body);
     }
 }

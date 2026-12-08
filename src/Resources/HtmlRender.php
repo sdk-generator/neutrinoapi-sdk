@@ -61,10 +61,10 @@ final class HtmlRender extends \NeutrinoAPISDK\Client
      *
      * Render HTML content to PDF, JPG or PNG
      */
-    public function post(\NeutrinoAPISDK\Requests\HtmlRender\Post $payload): string|\NeutrinoAPISDK\DTOs\APIError|null
+    public function post(\NeutrinoAPISDK\Bodies\Form\HtmlRender\Post $body): string|\NeutrinoAPISDK\DTOs\APIError|null
     {
         /** @var string|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

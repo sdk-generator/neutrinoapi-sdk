@@ -12,8 +12,8 @@ final class PhoneVerify extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Make an automated call to any valid phone number and playback a unique security code
      */
-    public static function post(\NeutrinoAPISDK\Requests\PhoneVerify\Post $payload): \NeutrinoAPISDK\DTOs\Phone\Verify\Response|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function post(\NeutrinoAPISDK\Bodies\Form\PhoneVerify\Post $body): \NeutrinoAPISDK\DTOs\Phone\Verify\Response|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\PhoneVerify::class)->post($payload);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\PhoneVerify::class)->post($body);
     }
 }

@@ -12,8 +12,8 @@ final class UaLookup extends \NeutrinoAPISDK\NeutrinoAPISDK
      *
      * Parse, validate and get detailed user-agent information from a user agent string or from client hints
      */
-    public static function get(\NeutrinoAPISDK\GetParams\UaLookup $params): \NeutrinoAPISDK\DTOs\UALookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public static function get(?\NeutrinoAPISDK\Params\Query\UaLookup\Get $query = null): \NeutrinoAPISDK\DTOs\UALookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
-        return self::client()->resource(\NeutrinoAPISDK\Resources\UaLookup::class)->get($params);
+        return self::client()->resource(\NeutrinoAPISDK\Resources\UaLookup::class)->get($query);
     }
 }

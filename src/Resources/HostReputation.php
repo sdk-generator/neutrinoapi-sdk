@@ -60,10 +60,13 @@ final class HostReputation extends \NeutrinoAPISDK\Client
      *
      * Check the reputation of an IP address, domain name or URL against a comprehensive list of blacklists and blocklists
      */
-    public function get(\NeutrinoAPISDK\GetParams\HostReputation $params): \NeutrinoAPISDK\DTOs\HostReputationResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\HostReputation\Get $query = null): \NeutrinoAPISDK\DTOs\HostReputationResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\HostReputationResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

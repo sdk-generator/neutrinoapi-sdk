@@ -60,10 +60,13 @@ final class HlrLookup extends \NeutrinoAPISDK\Client
      *
      * Connect to the global mobile cellular network and retrieve the status of a mobile device
      */
-    public function get(\NeutrinoAPISDK\GetParams\HlrLookup $params): \NeutrinoAPISDK\DTOs\HLRLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
+    public function get(?\NeutrinoAPISDK\Params\Query\HlrLookup\Get $query = null): \NeutrinoAPISDK\DTOs\HLRLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \NeutrinoAPISDK\DTOs\HLRLookupResponse|\NeutrinoAPISDK\DTOs\APIError|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }
