@@ -19,25 +19,6 @@ final class Blacklist extends \SDKGenerator\Runtime\DTO
         'txtRecord',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'is-listed' => 'isListed',
-        'list-host' => 'listHost',
-        'list-name' => 'listName',
-        'list-rating' => 'listRating',
-        'response-time' => 'responseTime',
-        'return-code' => 'returnCode',
-        'txt-record' => 'txtRecord',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'isListed' => 'is-listed',
-        'listHost' => 'list-host',
-        'listName' => 'list-name',
-        'listRating' => 'list-rating',
-        'responseTime' => 'response-time',
-        'returnCode' => 'return-code',
-        'txtRecord' => 'txt-record',
-    ];
-
     protected const array VALIDATION = [
         'listRating' => [
             'format' => 'int32',
@@ -50,19 +31,23 @@ final class Blacklist extends \SDKGenerator\Runtime\DTO
     /**
      * True if the host is currently black-listed
      */
+    #[\SDKGenerator\Runtime\Wire('is-listed')]
     public bool $isListed;
     /**
      * The hostname of the DNSBL
      */
+    #[\SDKGenerator\Runtime\Wire('list-host')]
     public string $listHost;
     /**
      * The name of the DNSBL
      */
+    #[\SDKGenerator\Runtime\Wire('list-name')]
     public string $listName;
     /**
      * The list rating [1-3] with 1 being the best rating and 3 the lowest rating
      * Format: int32
      */
+    #[\SDKGenerator\Runtime\Wire('list-rating')]
     public int $listRating {
         set {
             $this->assigning('listRating', $value);
@@ -73,6 +58,7 @@ final class Blacklist extends \SDKGenerator\Runtime\DTO
      * The DNSBL server response time in milliseconds
      * Format: int32
      */
+    #[\SDKGenerator\Runtime\Wire('response-time')]
     public int $responseTime {
         set {
             $this->assigning('responseTime', $value);
@@ -82,10 +68,12 @@ final class Blacklist extends \SDKGenerator\Runtime\DTO
     /**
      * The specific return code for this listing (only set if listed)
      */
+    #[\SDKGenerator\Runtime\Wire('return-code')]
     public string $returnCode;
     /**
      * The TXT record returned for this listing (only set if listed)
      */
+    #[\SDKGenerator\Runtime\Wire('txt-record')]
     public string $txtRecord;
 
     protected function assignMember(string $name, mixed $value): void

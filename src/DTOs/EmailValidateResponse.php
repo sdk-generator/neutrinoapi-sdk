@@ -22,23 +22,6 @@ final class EmailValidateResponse extends \SDKGenerator\Runtime\DTO
         'valid',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'domain-error' => 'domainError',
-        'is-disposable' => 'isDisposable',
-        'is-freemail' => 'isFreemail',
-        'is-personal' => 'isPersonal',
-        'syntax-error' => 'syntaxError',
-        'typos-fixed' => 'typosFixed',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'domainError' => 'domain-error',
-        'isDisposable' => 'is-disposable',
-        'isFreemail' => 'is-freemail',
-        'isPersonal' => 'is-personal',
-        'syntaxError' => 'syntax-error',
-        'typosFixed' => 'typos-fixed',
-    ];
-
     /**
      * The email domain
      */
@@ -46,6 +29,7 @@ final class EmailValidateResponse extends \SDKGenerator\Runtime\DTO
     /**
      * True if this address has a domain error (e.g. no valid mail server records)
      */
+    #[\SDKGenerator\Runtime\Wire('domain-error')]
     public bool $domainError;
     /**
      * The email address. If you have used the fix-typos option then this will be the fixed address
@@ -54,14 +38,17 @@ final class EmailValidateResponse extends \SDKGenerator\Runtime\DTO
     /**
      * True if this address is a disposable, temporary or darknet related email address
      */
+    #[\SDKGenerator\Runtime\Wire('is-disposable')]
     public bool $isDisposable;
     /**
      * True if this address is a free-mail address
      */
+    #[\SDKGenerator\Runtime\Wire('is-freemail')]
     public bool $isFreemail;
     /**
      * True if this address belongs to a person. False if this is a role based address, e.g. admin&#64;, help&#64;, office&#64;, etc.
      */
+    #[\SDKGenerator\Runtime\Wire('is-personal')]
     public bool $isPersonal;
     /**
      * The email service provider domain
@@ -70,10 +57,12 @@ final class EmailValidateResponse extends \SDKGenerator\Runtime\DTO
     /**
      * True if this address has a syntax error
      */
+    #[\SDKGenerator\Runtime\Wire('syntax-error')]
     public bool $syntaxError;
     /**
      * True if typos have been fixed
      */
+    #[\SDKGenerator\Runtime\Wire('typos-fixed')]
     public bool $typosFixed;
     /**
      * Is this a valid email

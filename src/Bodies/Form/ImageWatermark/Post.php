@@ -11,19 +11,6 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'watermarkUrl',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'bg-color' => 'bgColor',
-        'image-url' => 'imageUrl',
-        'resize-mode' => 'resizeMode',
-        'watermark-url' => 'watermarkUrl',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'bgColor' => 'bg-color',
-        'imageUrl' => 'image-url',
-        'resizeMode' => 'resize-mode',
-        'watermarkUrl' => 'watermark-url',
-    ];
-
     protected const array VALIDATION = [
         'height' => [
             'format' => 'int32',
@@ -39,6 +26,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The image background color in hexadecimal notation (e.g. #0000ff). For PNG output the special value of 'transparent' can also be used. For JPG output the default is black (#000000)
      */
+    #[\SDKGenerator\Runtime\Wire('bg-color')]
     public string $bgColor;
     /**
      * The output image format, can be either png or jpg
@@ -57,6 +45,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The URL or Base64 encoded Data URL for the source image. You can also upload an image file directly using multipart/form-data
      */
+    #[\SDKGenerator\Runtime\Wire('image-url')]
     public string $imageUrl;
     /**
      * The opacity of the watermark (0 to 100)
@@ -75,10 +64,12 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The resize mode to use, we support 3 main resizing modes: <ul> <li><b>scale</b><br>Resize to within the width and height specified while preserving aspect ratio. In this mode the width or height will be automatically adjusted to fit the aspect ratio</li> <li><b>pad</b><br>Resize to exactly the width and height specified while preserving aspect ratio and pad any space left over. Any padded space will be filled in with the 'bg-color' value</li> <li><b>crop</b><br>Resize to exactly the width and height specified while preserving aspect ratio and crop any space which fall outside the area. The cropping window is centered on the original image</li> </ul>
      */
+    #[\SDKGenerator\Runtime\Wire('resize-mode')]
     public string $resizeMode;
     /**
      * The URL or Base64 encoded Data URL for the watermark image. You can also upload an image file directly using multipart/form-data
      */
+    #[\SDKGenerator\Runtime\Wire('watermark-url')]
     public string $watermarkUrl;
     /**
      * If set resize the resulting image to this width (in px)
@@ -89,21 +80,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('width', $value);
             $this->width = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'bg-color' => is_string($value) ? $this->bgColor = $value : parent::assignMember($name, $value),
-            'format' => is_string($value) ? $this->format = $value : parent::assignMember($name, $value),
-            'height' => is_int($value) ? $this->height = $value : parent::assignMember($name, $value),
-            'image-url' => is_string($value) ? $this->imageUrl = $value : parent::assignMember($name, $value),
-            'opacity' => is_int($value) ? $this->opacity = $value : parent::assignMember($name, $value),
-            'position' => is_string($value) ? $this->position = $value : parent::assignMember($name, $value),
-            'resize-mode' => is_string($value) ? $this->resizeMode = $value : parent::assignMember($name, $value),
-            'watermark-url' => is_string($value) ? $this->watermarkUrl = $value : parent::assignMember($name, $value),
-            'width' => is_int($value) ? $this->width = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

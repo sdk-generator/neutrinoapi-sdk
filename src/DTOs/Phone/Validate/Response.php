@@ -24,27 +24,6 @@ final class Response extends \SDKGenerator\Runtime\DTO
         'valid',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'country-code' => 'countryCode',
-        'country-code3' => 'countryCode3',
-        'currency-code' => 'currencyCode',
-        'international-calling-code' => 'internationalCallingCode',
-        'international-number' => 'internationalNumber',
-        'is-mobile' => 'isMobile',
-        'local-number' => 'localNumber',
-        'prefix-network' => 'prefixNetwork',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'countryCode' => 'country-code',
-        'countryCode3' => 'country-code3',
-        'currencyCode' => 'currency-code',
-        'internationalCallingCode' => 'international-calling-code',
-        'internationalNumber' => 'international-number',
-        'isMobile' => 'is-mobile',
-        'localNumber' => 'local-number',
-        'prefixNetwork' => 'prefix-network',
-    ];
-
     /**
      * The phone number country
      */
@@ -52,30 +31,37 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * The phone number country as an ISO 2-letter country code
      */
+    #[\SDKGenerator\Runtime\Wire('country-code')]
     public string $countryCode;
     /**
      * The phone number country as an ISO 3-letter country code
      */
+    #[\SDKGenerator\Runtime\Wire('country-code3')]
     public string $countryCode3;
     /**
      * ISO 4217 currency code associated with the country
      */
+    #[\SDKGenerator\Runtime\Wire('currency-code')]
     public string $currencyCode;
     /**
      * The international calling code
      */
+    #[\SDKGenerator\Runtime\Wire('international-calling-code')]
     public string $internationalCallingCode;
     /**
      * The number represented in full international format (E.164)
      */
+    #[\SDKGenerator\Runtime\Wire('international-number')]
     public string $internationalNumber;
     /**
      * True if this is a mobile number. If the number type is unknown this value will be false
      */
+    #[\SDKGenerator\Runtime\Wire('is-mobile')]
     public bool $isMobile;
     /**
      * The number represented in local dialing format
      */
+    #[\SDKGenerator\Runtime\Wire('local-number')]
     public string $localNumber;
     /**
      * The phone number location. Could be the city, region or country depending on the type of number
@@ -84,6 +70,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * The network/carrier who owns the prefix (this only works for some countries, use HLR lookup for global network detection)
      */
+    #[\SDKGenerator\Runtime\Wire('prefix-network')]
     public string $prefixNetwork;
     /**
      * The number type based on the number prefix. <br>Possible values are: <br> <ul> <li>mobile</li> <li>fixed-line</li> <li>premium-rate</li> <li>toll-free</li> <li>voip</li> <li>unknown (use HLR lookup)</li> </ul>

@@ -16,15 +16,6 @@ final class HostReputationResponse extends \SDKGenerator\Runtime\DTO
         'lists',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'is-listed' => 'isListed',
-        'list-count' => 'listCount',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'isListed' => 'is-listed',
-        'listCount' => 'list-count',
-    ];
-
     protected const array VALIDATION = [
         'listCount' => [
             'format' => 'int32',
@@ -38,11 +29,13 @@ final class HostReputationResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Is this host blacklisted
      */
+    #[\SDKGenerator\Runtime\Wire('is-listed')]
     public bool $isListed;
     /**
      * The number of DNSBLs the host is listed on
      * Format: int32
      */
+    #[\SDKGenerator\Runtime\Wire('list-count')]
     public int $listCount {
         set {
             $this->assigning('listCount', $value);
@@ -52,7 +45,7 @@ final class HostReputationResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Array of objects for each DNSBL checked
      */
-    public \NeutrinoAPISDK\Collections\HostReputationResponse\ListsCollection $lists;
+    public \NeutrinoAPISDK\Collections\BlacklistArray $lists;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -60,7 +53,7 @@ final class HostReputationResponse extends \SDKGenerator\Runtime\DTO
             'host' => is_string($value) ? $this->host = $value : parent::assignMember($name, $value),
             'is-listed' => is_bool($value) ? $this->isListed = $value : parent::assignMember($name, $value),
             'list-count' => is_int($value) ? $this->listCount = $value : parent::assignMember($name, $value),
-            'lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lists = new \NeutrinoAPISDK\Collections\HostReputationResponse\ListsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \NeutrinoAPISDK\DTOs\Blacklist::class)) : parent::assignMember($name, $value),
+            'lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lists = new \NeutrinoAPISDK\Collections\BlacklistArray(\SDKGenerator\Runtime\Hydrator::models($value, \NeutrinoAPISDK\DTOs\Blacklist::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,21 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'number',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'country-code' => 'countryCode',
-            'ip' => 'ip',
-            'number' => 'number',
-        ],
-    ];
 
-    protected const array PROPERTY_MAP = [
-        'country-code' => 'countryCode',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'countryCode' => 'country-code',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('country-code')]
     public ?string $countryCode;
     public ?string $ip;
     public string $number;

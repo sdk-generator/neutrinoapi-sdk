@@ -18,26 +18,15 @@ final class ConvertResponse extends \SDKGenerator\Runtime\DTO
         'valid',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'from-type' => 'fromType',
-        'from-value' => 'fromValue',
-        'result-float' => 'resultFloat',
-        'to-type' => 'toType',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'fromType' => 'from-type',
-        'fromValue' => 'from-value',
-        'resultFloat' => 'result-float',
-        'toType' => 'to-type',
-    ];
-
     /**
      * The type of the value being converted from
      */
+    #[\SDKGenerator\Runtime\Wire('from-type')]
     public string $fromType;
     /**
      * The value being converted from
      */
+    #[\SDKGenerator\Runtime\Wire('from-value')]
     public string $fromValue;
     /**
      * The result of the conversion in string format
@@ -47,10 +36,12 @@ final class ConvertResponse extends \SDKGenerator\Runtime\DTO
      * The result of the conversion as a floating-point number
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('result-float')]
     public float $resultFloat;
     /**
      * The type being converted to
      */
+    #[\SDKGenerator\Runtime\Wire('to-type')]
     public string $toType;
     /**
      * True if the conversion was successful and produced a valid result

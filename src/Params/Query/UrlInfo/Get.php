@@ -9,24 +9,6 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'url',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'fetch-content' => 'fetchContent',
-            'ignore-certificate-errors' => 'ignoreCertificateErrors',
-            'retry' => 'retry',
-            'timeout' => 'timeout',
-            'url' => 'url',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'fetch-content' => 'fetchContent',
-        'ignore-certificate-errors' => 'ignoreCertificateErrors',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'fetchContent' => 'fetch-content',
-        'ignoreCertificateErrors' => 'ignore-certificate-errors',
-    ];
 
     protected const array VALIDATION = [
         'retry' => [
@@ -37,7 +19,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
+    #[\SDKGenerator\Runtime\Wire('fetch-content')]
     public ?bool $fetchContent;
+    #[\SDKGenerator\Runtime\Wire('ignore-certificate-errors')]
     public ?bool $ignoreCertificateErrors;
     public ?int $retry {
         set {

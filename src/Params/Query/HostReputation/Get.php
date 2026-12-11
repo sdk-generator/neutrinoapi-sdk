@@ -9,20 +9,6 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'host',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'host' => 'host',
-            'list-rating' => 'listRating',
-            'zones' => 'zones',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'list-rating' => 'listRating',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'listRating' => 'list-rating',
-    ];
 
     protected const array VALIDATION = [
         'listRating' => [
@@ -31,6 +17,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     public string $host;
+    #[\SDKGenerator\Runtime\Wire('list-rating')]
     public ?int $listRating {
         set {
             $this->assigning('listRating', $value);

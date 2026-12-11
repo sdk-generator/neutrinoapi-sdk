@@ -6,43 +6,18 @@ namespace NeutrinoAPISDK\Params\Query\GeocodeAddress;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'address' => 'address',
-            'city' => 'city',
-            'country-code' => 'countryCode',
-            'county' => 'county',
-            'fuzzy-search' => 'fuzzySearch',
-            'house-number' => 'houseNumber',
-            'language-code' => 'languageCode',
-            'postal-code' => 'postalCode',
-            'state' => 'state',
-            'street' => 'street',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'country-code' => 'countryCode',
-        'fuzzy-search' => 'fuzzySearch',
-        'house-number' => 'houseNumber',
-        'language-code' => 'languageCode',
-        'postal-code' => 'postalCode',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'countryCode' => 'country-code',
-        'fuzzySearch' => 'fuzzy-search',
-        'houseNumber' => 'house-number',
-        'languageCode' => 'language-code',
-        'postalCode' => 'postal-code',
-    ];
-
     public ?string $address;
     public ?string $city;
+    #[\SDKGenerator\Runtime\Wire('country-code')]
     public ?string $countryCode;
     public ?string $county;
+    #[\SDKGenerator\Runtime\Wire('fuzzy-search')]
     public ?bool $fuzzySearch;
+    #[\SDKGenerator\Runtime\Wire('house-number')]
     public ?string $houseNumber;
+    #[\SDKGenerator\Runtime\Wire('language-code')]
     public ?string $languageCode;
+    #[\SDKGenerator\Runtime\Wire('postal-code')]
     public ?string $postalCode;
     public ?string $state;
     public ?string $street;

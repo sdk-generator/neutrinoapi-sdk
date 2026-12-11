@@ -9,23 +9,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'binNumber',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'bin-number' => 'binNumber',
-            'customer-ip' => 'customerIp',
-        ],
-    ];
 
-    protected const array PROPERTY_MAP = [
-        'bin-number' => 'binNumber',
-        'customer-ip' => 'customerIp',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'binNumber' => 'bin-number',
-        'customerIp' => 'customer-ip',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('bin-number')]
     public string $binNumber;
+    #[\SDKGenerator\Runtime\Wire('customer-ip')]
     public ?string $customerIp;
 
     public function __construct(string $binNumber, string|null|\SDKGenerator\Runtime\Omitted $customerIp = \SDKGenerator\Runtime\Omitted::Value)

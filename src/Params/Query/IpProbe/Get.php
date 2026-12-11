@@ -9,11 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'ip',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ip' => 'ip',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $ip;
 

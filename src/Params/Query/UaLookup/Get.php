@@ -9,41 +9,19 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'ua',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'device-brand' => 'deviceBrand',
-            'device-model' => 'deviceModel',
-            'ua' => 'ua',
-            'ua-mobile' => 'uaMobile',
-            'ua-platform' => 'uaPlatform',
-            'ua-platform-version' => 'uaPlatformVersion',
-            'ua-version' => 'uaVersion',
-        ],
-    ];
 
-    protected const array PROPERTY_MAP = [
-        'device-brand' => 'deviceBrand',
-        'device-model' => 'deviceModel',
-        'ua-mobile' => 'uaMobile',
-        'ua-platform' => 'uaPlatform',
-        'ua-platform-version' => 'uaPlatformVersion',
-        'ua-version' => 'uaVersion',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'deviceBrand' => 'device-brand',
-        'deviceModel' => 'device-model',
-        'uaMobile' => 'ua-mobile',
-        'uaPlatform' => 'ua-platform',
-        'uaPlatformVersion' => 'ua-platform-version',
-        'uaVersion' => 'ua-version',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('device-brand')]
     public ?string $deviceBrand;
+    #[\SDKGenerator\Runtime\Wire('device-model')]
     public ?string $deviceModel;
     public string $ua;
+    #[\SDKGenerator\Runtime\Wire('ua-mobile')]
     public ?string $uaMobile;
+    #[\SDKGenerator\Runtime\Wire('ua-platform')]
     public ?string $uaPlatform;
+    #[\SDKGenerator\Runtime\Wire('ua-platform-version')]
     public ?string $uaPlatformVersion;
+    #[\SDKGenerator\Runtime\Wire('ua-version')]
     public ?string $uaVersion;
 
     public function __construct(string $ua, string|null|\SDKGenerator\Runtime\Omitted $deviceBrand = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $deviceModel = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $uaMobile = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $uaPlatform = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $uaPlatformVersion = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $uaVersion = \SDKGenerator\Runtime\Omitted::Value)
