@@ -6,24 +6,9 @@ namespace NeutrinoAPISDK\Params\Query\IpBlocklistDownload;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'cidr' => 'cidr',
-            'format' => 'format',
-            'include-vpn' => 'includeVpn',
-            'ip6' => 'ip6',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'include-vpn' => 'includeVpn',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'includeVpn' => 'include-vpn',
-    ];
-
     public ?bool $cidr;
     public ?string $format;
+    #[\SDKGenerator\Runtime\Wire('include-vpn')]
     public ?bool $includeVpn;
     public ?bool $ip6;
 

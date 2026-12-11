@@ -10,31 +10,6 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'content',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'ignore-certificate-errors' => 'ignoreCertificateErrors',
-        'image-height' => 'imageHeight',
-        'image-width' => 'imageWidth',
-        'margin-bottom' => 'marginBottom',
-        'margin-left' => 'marginLeft',
-        'margin-right' => 'marginRight',
-        'margin-top' => 'marginTop',
-        'page-height' => 'pageHeight',
-        'page-size' => 'pageSize',
-        'page-width' => 'pageWidth',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'ignoreCertificateErrors' => 'ignore-certificate-errors',
-        'imageHeight' => 'image-height',
-        'imageWidth' => 'image-width',
-        'marginBottom' => 'margin-bottom',
-        'marginLeft' => 'margin-left',
-        'marginRight' => 'margin-right',
-        'marginTop' => 'margin-top',
-        'pageHeight' => 'page-height',
-        'pageSize' => 'page-size',
-        'pageWidth' => 'page-width',
-    ];
-
     protected const array VALIDATION = [
         'delay' => [
             'format' => 'int32',
@@ -87,11 +62,13 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Ignore any TLS/SSL certificate errors
      */
+    #[\SDKGenerator\Runtime\Wire('ignore-certificate-errors')]
     public bool $ignoreCertificateErrors;
     /**
      * If rendering to an image format (PNG or JPG) use this image height (in pixels). The default is automatic which dynamically sets the image height based on the content
      * Format: int32
      */
+    #[\SDKGenerator\Runtime\Wire('image-height')]
     public int $imageHeight {
         set {
             $this->assigning('imageHeight', $value);
@@ -102,6 +79,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * If rendering to an image format (PNG or JPG) use this image width (in pixels)
      * Format: int32
      */
+    #[\SDKGenerator\Runtime\Wire('image-width')]
     public int $imageWidth {
         set {
             $this->assigning('imageWidth', $value);
@@ -121,35 +99,42 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The document bottom margin (in mm)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('margin-bottom')]
     public float $marginBottom;
     /**
      * The document left margin (in mm)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('margin-left')]
     public float $marginLeft;
     /**
      * The document right margin (in mm)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('margin-right')]
     public float $marginRight;
     /**
      * The document top margin (in mm)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('margin-top')]
     public float $marginTop;
     /**
      * Set the PDF page height explicitly (in mm)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('page-height')]
     public float $pageHeight;
     /**
      * Set the document page size, can be one of: A0 - A9, B0 - B10, Comm10E, DLE or Letter
      */
+    #[\SDKGenerator\Runtime\Wire('page-size')]
     public string $pageSize;
     /**
      * Set the PDF page width explicitly (in mm)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('page-width')]
     public float $pageWidth;
     /**
      * Timeout in seconds. Give up if still trying to load the HTML content after this number of seconds
@@ -170,33 +155,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Format: double
      */
     public float $zoom;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'content' => is_string($value) ? $this->content = $value : parent::assignMember($name, $value),
-            'css' => is_string($value) ? $this->css = $value : parent::assignMember($name, $value),
-            'delay' => is_int($value) ? $this->delay = $value : parent::assignMember($name, $value),
-            'footer' => is_string($value) ? $this->footer = $value : parent::assignMember($name, $value),
-            'format' => is_string($value) ? $this->format = $value : parent::assignMember($name, $value),
-            'grayscale' => is_bool($value) ? $this->grayscale = $value : parent::assignMember($name, $value),
-            'header' => is_string($value) ? $this->header = $value : parent::assignMember($name, $value),
-            'ignore-certificate-errors' => is_bool($value) ? $this->ignoreCertificateErrors = $value : parent::assignMember($name, $value),
-            'image-height' => is_int($value) ? $this->imageHeight = $value : parent::assignMember($name, $value),
-            'image-width' => is_int($value) ? $this->imageWidth = $value : parent::assignMember($name, $value),
-            'landscape' => is_bool($value) ? $this->landscape = $value : parent::assignMember($name, $value),
-            'margin' => is_float($value) ? $this->margin = $value : parent::assignMember($name, $value),
-            'margin-bottom' => is_float($value) ? $this->marginBottom = $value : parent::assignMember($name, $value),
-            'margin-left' => is_float($value) ? $this->marginLeft = $value : parent::assignMember($name, $value),
-            'margin-right' => is_float($value) ? $this->marginRight = $value : parent::assignMember($name, $value),
-            'margin-top' => is_float($value) ? $this->marginTop = $value : parent::assignMember($name, $value),
-            'page-height' => is_float($value) ? $this->pageHeight = $value : parent::assignMember($name, $value),
-            'page-size' => is_string($value) ? $this->pageSize = $value : parent::assignMember($name, $value),
-            'page-width' => is_float($value) ? $this->pageWidth = $value : parent::assignMember($name, $value),
-            'timeout' => is_int($value) ? $this->timeout = $value : parent::assignMember($name, $value),
-            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'zoom' => is_float($value) ? $this->zoom = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

@@ -30,29 +30,6 @@ final class Response extends \SDKGenerator\Runtime\DTO
         'valid',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'continent-code' => 'continentCode',
-        'country-code' => 'countryCode',
-        'country-code3' => 'countryCode3',
-        'currency-code' => 'currencyCode',
-        'host-domain' => 'hostDomain',
-        'is-bogon' => 'isBogon',
-        'is-v4-mapped' => 'isV4Mapped',
-        'is-v6' => 'isV6',
-        'region-code' => 'regionCode',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'continentCode' => 'continent-code',
-        'countryCode' => 'country-code',
-        'countryCode3' => 'country-code3',
-        'currencyCode' => 'currency-code',
-        'hostDomain' => 'host-domain',
-        'isBogon' => 'is-bogon',
-        'isV4Mapped' => 'is-v4-mapped',
-        'isV6' => 'is-v6',
-        'regionCode' => 'region-code',
-    ];
-
     /**
      * Name of the city (if detectable)
      */
@@ -60,6 +37,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * ISO 2-letter continent code
      */
+    #[\SDKGenerator\Runtime\Wire('continent-code')]
     public string $continentCode;
     /**
      * Full country name
@@ -68,18 +46,22 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * ISO 2-letter country code
      */
+    #[\SDKGenerator\Runtime\Wire('country-code')]
     public string $countryCode;
     /**
      * ISO 3-letter country code
      */
+    #[\SDKGenerator\Runtime\Wire('country-code3')]
     public string $countryCode3;
     /**
      * ISO 4217 currency code associated with the country
      */
+    #[\SDKGenerator\Runtime\Wire('currency-code')]
     public string $currencyCode;
     /**
      * The IPs host domain (only set if reverse-lookup has been used)
      */
+    #[\SDKGenerator\Runtime\Wire('host-domain')]
     public string $hostDomain;
     /**
      * The IPs full hostname (only set if reverse-lookup has been used)
@@ -92,14 +74,17 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * True if this is a bogon IP address such as a private network, local network or reserved address
      */
+    #[\SDKGenerator\Runtime\Wire('is-bogon')]
     public bool $isBogon;
     /**
      * True if this is a <a href="https://en.wikipedia.org/wiki/IPv6#IPv4-mapped_IPv6_addresses">IPv4 mapped IPv6 address</a>
      */
+    #[\SDKGenerator\Runtime\Wire('is-v4-mapped')]
     public bool $isV4Mapped;
     /**
      * True if this is a IPv6 address. False if IPv4
      */
+    #[\SDKGenerator\Runtime\Wire('is-v6')]
     public bool $isV6;
     /**
      * Location latitude
@@ -118,6 +103,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * ISO 3166-2 region code (if detectable)
      */
+    #[\SDKGenerator\Runtime\Wire('region-code')]
     public string $regionCode;
     /**
      * Map containing timezone details for the location
@@ -147,6 +133,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'longitude' => is_float($value) ? $this->longitude = $value : parent::assignMember($name, $value),
             'region' => is_string($value) ? $this->region = $value : parent::assignMember($name, $value),
             'region-code' => is_string($value) ? $this->regionCode = $value : parent::assignMember($name, $value),
+            'timezone' => $value instanceof \stdClass ? $this->timezone = new \NeutrinoAPISDK\DTOs\IP\Info\Response\TimezoneMap($value) : parent::assignMember($name, $value),
             'valid' => is_bool($value) ? $this->valid = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

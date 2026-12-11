@@ -11,27 +11,12 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'fromValue',
         'toType',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'from-type' => 'fromType',
-            'from-value' => 'fromValue',
-            'to-type' => 'toType',
-        ],
-    ];
 
-    protected const array PROPERTY_MAP = [
-        'from-type' => 'fromType',
-        'from-value' => 'fromValue',
-        'to-type' => 'toType',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'fromType' => 'from-type',
-        'fromValue' => 'from-value',
-        'toType' => 'to-type',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('from-type')]
     public string $fromType;
+    #[\SDKGenerator\Runtime\Wire('from-value')]
     public string $fromValue;
+    #[\SDKGenerator\Runtime\Wire('to-type')]
     public string $toType;
 
     public function __construct(string $fromType, string $fromValue, string $toType)

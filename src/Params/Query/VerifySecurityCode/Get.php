@@ -9,23 +9,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'securityCode',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'limit-by' => 'limitBy',
-            'security-code' => 'securityCode',
-        ],
-    ];
 
-    protected const array PROPERTY_MAP = [
-        'limit-by' => 'limitBy',
-        'security-code' => 'securityCode',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'limitBy' => 'limit-by',
-        'securityCode' => 'security-code',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('limit-by')]
     public ?string $limitBy;
+    #[\SDKGenerator\Runtime\Wire('security-code')]
     public string $securityCode;
 
     public function __construct(string $securityCode, string|null|\SDKGenerator\Runtime\Omitted $limitBy = \SDKGenerator\Runtime\Omitted::Value)

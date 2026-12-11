@@ -14,13 +14,6 @@ final class Response extends \SDKGenerator\Runtime\DTO
         'numberValid',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'number-valid' => 'numberValid',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'numberValid' => 'number-valid',
-    ];
-
     /**
      * True if the call is being made now
      */
@@ -28,6 +21,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * True if this a valid phone number
      */
+    #[\SDKGenerator\Runtime\Wire('number-valid')]
     public bool $numberValid;
 
     protected function assignMember(string $name, mixed $value): void

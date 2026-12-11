@@ -27,31 +27,6 @@ final class EmailVerifyResponse extends \SDKGenerator\Runtime\DTO
         'verified',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'domain-error' => 'domainError',
-        'is-catch-all' => 'isCatchAll',
-        'is-deferred' => 'isDeferred',
-        'is-disposable' => 'isDisposable',
-        'is-freemail' => 'isFreemail',
-        'is-personal' => 'isPersonal',
-        'smtp-response' => 'smtpResponse',
-        'smtp-status' => 'smtpStatus',
-        'syntax-error' => 'syntaxError',
-        'typos-fixed' => 'typosFixed',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'domainError' => 'domain-error',
-        'isCatchAll' => 'is-catch-all',
-        'isDeferred' => 'is-deferred',
-        'isDisposable' => 'is-disposable',
-        'isFreemail' => 'is-freemail',
-        'isPersonal' => 'is-personal',
-        'smtpResponse' => 'smtp-response',
-        'smtpStatus' => 'smtp-status',
-        'syntaxError' => 'syntax-error',
-        'typosFixed' => 'typos-fixed',
-    ];
-
     /**
      * The email domain
      */
@@ -59,6 +34,7 @@ final class EmailVerifyResponse extends \SDKGenerator\Runtime\DTO
     /**
      * True if this address has a domain error (e.g. no valid mail server records)
      */
+    #[\SDKGenerator\Runtime\Wire('domain-error')]
     public bool $domainError;
     /**
      * The email address. If you have used the fix-typos option then this will be the fixed address
@@ -67,22 +43,27 @@ final class EmailVerifyResponse extends \SDKGenerator\Runtime\DTO
     /**
      * True if this email domain has a catch-all policy (it will accept mail for any username)
      */
+    #[\SDKGenerator\Runtime\Wire('is-catch-all')]
     public bool $isCatchAll;
     /**
      * True if the mail server responded with a temporary failure (either a 4xx response code or unresponsive server). You can retry this address later, we recommend waiting at least 15 minutes before retrying
      */
+    #[\SDKGenerator\Runtime\Wire('is-deferred')]
     public bool $isDeferred;
     /**
      * True if this address is a disposable, temporary or darknet related email address
      */
+    #[\SDKGenerator\Runtime\Wire('is-disposable')]
     public bool $isDisposable;
     /**
      * True if this address is a free-mail address
      */
+    #[\SDKGenerator\Runtime\Wire('is-freemail')]
     public bool $isFreemail;
     /**
      * True if this address is for a person. False if this is a role based address, e.g. admin&#64;, help&#64;, office&#64;, etc.
      */
+    #[\SDKGenerator\Runtime\Wire('is-personal')]
     public bool $isPersonal;
     /**
      * The email service provider domain
@@ -91,18 +72,22 @@ final class EmailVerifyResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The raw SMTP response message received during verification
      */
+    #[\SDKGenerator\Runtime\Wire('smtp-response')]
     public string $smtpResponse;
     /**
      * The SMTP verification status for the address: <br> <ul> <li>ok - SMTP verification was successful, this is a real address that can receive mail</li> <li>invalid - this is not a valid email address (has either a domain or syntax error)</li> <li>absent - this address is not registered with the email service provider</li> <li>unresponsive - the mail server(s) for this address timed-out or refused to open an SMTP connection</li> <li>unknown - sorry, we could not reliably determine the real status of this address (this address may or may not exist)</li> </ul>
      */
+    #[\SDKGenerator\Runtime\Wire('smtp-status')]
     public string $smtpStatus;
     /**
      * True if this address has a syntax error
      */
+    #[\SDKGenerator\Runtime\Wire('syntax-error')]
     public bool $syntaxError;
     /**
      * True if typos have been fixed
      */
+    #[\SDKGenerator\Runtime\Wire('typos-fixed')]
     public bool $typosFixed;
     /**
      * Is this a valid email address (syntax and domain is valid)

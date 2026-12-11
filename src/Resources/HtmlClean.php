@@ -19,12 +19,6 @@ final class HtmlClean extends \NeutrinoAPISDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            400 => '\\NeutrinoAPISDK\\DTOs\\APIError',
-            403 => '\\NeutrinoAPISDK\\DTOs\\APIError',
-            500 => '\\NeutrinoAPISDK\\DTOs\\APIError',
-            'default' => '\\NeutrinoAPISDK\\DTOs\\APIError',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\NeutrinoAPISDK\\DTOs\\APIError',

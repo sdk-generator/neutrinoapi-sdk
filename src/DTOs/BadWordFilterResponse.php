@@ -16,19 +16,6 @@ final class BadWordFilterResponse extends \SDKGenerator\Runtime\DTO
         'isBad',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'bad-words-list' => 'badWordsList',
-        'bad-words-total' => 'badWordsTotal',
-        'censored-content' => 'censoredContent',
-        'is-bad' => 'isBad',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'badWordsList' => 'bad-words-list',
-        'badWordsTotal' => 'bad-words-total',
-        'censoredContent' => 'censored-content',
-        'isBad' => 'is-bad',
-    ];
-
     protected const array VALIDATION = [
         'badWordsTotal' => [
             'format' => 'int32',
@@ -38,11 +25,13 @@ final class BadWordFilterResponse extends \SDKGenerator\Runtime\DTO
     /**
      * An array of the bad words found
      */
-    public \NeutrinoAPISDK\Collections\StringCollection $badWordsList;
+    #[\SDKGenerator\Runtime\Wire('bad-words-list')]
+    public \TypedArray\StringArray $badWordsList;
     /**
      * Total number of bad words detected
      * Format: int32
      */
+    #[\SDKGenerator\Runtime\Wire('bad-words-total')]
     public int $badWordsTotal {
         set {
             $this->assigning('badWordsTotal', $value);
@@ -52,16 +41,18 @@ final class BadWordFilterResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The censored content (only set if censor-character has been set)
      */
+    #[\SDKGenerator\Runtime\Wire('censored-content')]
     public string $censoredContent;
     /**
      * Does the text contain bad words
      */
+    #[\SDKGenerator\Runtime\Wire('is-bad')]
     public bool $isBad;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'bad-words-list' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->badWordsList = new \NeutrinoAPISDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'bad-words-list' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->badWordsList = $list : parent::assignMember($name, $value),
             'bad-words-total' => is_int($value) ? $this->badWordsTotal = $value : parent::assignMember($name, $value),
             'censored-content' => is_string($value) ? $this->censoredContent = $value : parent::assignMember($name, $value),
             'is-bad' => is_bool($value) ? $this->isBad = $value : parent::assignMember($name, $value),

@@ -33,13 +33,13 @@ final class GeocodeAddressResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Array of matching location objects
      */
-    public \NeutrinoAPISDK\Collections\GeocodeAddressResponse\LocationsCollection $locations;
+    public \NeutrinoAPISDK\Collections\LocationArray $locations;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'found' => is_int($value) ? $this->found = $value : parent::assignMember($name, $value),
-            'locations' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->locations = new \NeutrinoAPISDK\Collections\GeocodeAddressResponse\LocationsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \NeutrinoAPISDK\DTOs\Location::class)) : parent::assignMember($name, $value),
+            'locations' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->locations = new \NeutrinoAPISDK\Collections\LocationArray(\SDKGenerator\Runtime\Hydrator::models($value, \NeutrinoAPISDK\DTOs\Location::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

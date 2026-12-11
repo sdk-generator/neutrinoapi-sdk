@@ -36,45 +36,6 @@ final class HLRLookupResponse extends \SDKGenerator\Runtime\DTO
         'roamingCountryCode',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'country-code' => 'countryCode',
-        'country-code3' => 'countryCode3',
-        'currency-code' => 'currencyCode',
-        'current-network' => 'currentNetwork',
-        'hlr-status' => 'hlrStatus',
-        'hlr-valid' => 'hlrValid',
-        'international-calling-code' => 'internationalCallingCode',
-        'international-number' => 'internationalNumber',
-        'is-mobile' => 'isMobile',
-        'is-ported' => 'isPorted',
-        'is-roaming' => 'isRoaming',
-        'local-number' => 'localNumber',
-        'number-type' => 'numberType',
-        'number-valid' => 'numberValid',
-        'origin-network' => 'originNetwork',
-        'ported-network' => 'portedNetwork',
-        'roaming-country-code' => 'roamingCountryCode',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'countryCode' => 'country-code',
-        'countryCode3' => 'country-code3',
-        'currencyCode' => 'currency-code',
-        'currentNetwork' => 'current-network',
-        'hlrStatus' => 'hlr-status',
-        'hlrValid' => 'hlr-valid',
-        'internationalCallingCode' => 'international-calling-code',
-        'internationalNumber' => 'international-number',
-        'isMobile' => 'is-mobile',
-        'isPorted' => 'is-ported',
-        'isRoaming' => 'is-roaming',
-        'localNumber' => 'local-number',
-        'numberType' => 'number-type',
-        'numberValid' => 'number-valid',
-        'originNetwork' => 'origin-network',
-        'portedNetwork' => 'ported-network',
-        'roamingCountryCode' => 'roaming-country-code',
-    ];
-
     /**
      * The phone number country
      */
@@ -82,26 +43,32 @@ final class HLRLookupResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The number location as an ISO 2-letter country code
      */
+    #[\SDKGenerator\Runtime\Wire('country-code')]
     public string $countryCode;
     /**
      * The number location as an ISO 3-letter country code
      */
+    #[\SDKGenerator\Runtime\Wire('country-code3')]
     public string $countryCode3;
     /**
      * ISO 4217 currency code associated with the country
      */
+    #[\SDKGenerator\Runtime\Wire('currency-code')]
     public string $currencyCode;
     /**
      * The currently used network/carrier name
      */
+    #[\SDKGenerator\Runtime\Wire('current-network')]
     public string $currentNetwork;
     /**
      * The HLR lookup status, possible values are: <br> <ul> <li>ok - the HLR lookup was successful and the device is connected</li> <li>absent - the number was once registered but the device has been switched off or out of network range for some time</li> <li>unknown - the number is not known by the mobile network</li> <li>invalid - the number is not a valid mobile MSISDN number</li> <li>fixed-line - the number is a registered fixed-line not mobile</li> <li>voip - the number has been detected as a VOIP line</li> <li>failed - the HLR lookup has failed, we could not determine the real status of this number</li> </ul>
      */
+    #[\SDKGenerator\Runtime\Wire('hlr-status')]
     public string $hlrStatus;
     /**
      * Was the HLR lookup successful. If true then this is a working and registered cell-phone or mobile device (SMS and phone calls will be delivered)
      */
+    #[\SDKGenerator\Runtime\Wire('hlr-valid')]
     public bool $hlrValid;
     /**
      * The mobile IMSI number (International Mobile Subscriber Identity)
@@ -110,26 +77,32 @@ final class HLRLookupResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The international calling code
      */
+    #[\SDKGenerator\Runtime\Wire('international-calling-code')]
     public string $internationalCallingCode;
     /**
      * The number represented in full international format
      */
+    #[\SDKGenerator\Runtime\Wire('international-number')]
     public string $internationalNumber;
     /**
      * True if this is a mobile number (only true with 100% certainty, if the number type is unknown this value will be false)
      */
+    #[\SDKGenerator\Runtime\Wire('is-mobile')]
     public bool $isMobile;
     /**
      * Has this number been ported to another network
      */
+    #[\SDKGenerator\Runtime\Wire('is-ported')]
     public bool $isPorted;
     /**
      * Is this number currently roaming from its origin country
      */
+    #[\SDKGenerator\Runtime\Wire('is-roaming')]
     public bool $isRoaming;
     /**
      * The number represented in local dialing format
      */
+    #[\SDKGenerator\Runtime\Wire('local-number')]
     public string $localNumber;
     /**
      * The number location. Could be a city, region or country depending on the type of number
@@ -154,22 +127,27 @@ final class HLRLookupResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The number type, possible values are: <br> <ul> <li>mobile</li> <li>fixed-line</li> <li>premium-rate</li> <li>toll-free</li> <li>voip</li> <li>unknown</li> </ul>
      */
+    #[\SDKGenerator\Runtime\Wire('number-type')]
     public string $numberType;
     /**
      * True if this a valid phone number
      */
+    #[\SDKGenerator\Runtime\Wire('number-valid')]
     public bool $numberValid;
     /**
      * The origin network/carrier name
      */
+    #[\SDKGenerator\Runtime\Wire('origin-network')]
     public string $originNetwork;
     /**
      * The ported to network/carrier name (only set if the number has been ported)
      */
+    #[\SDKGenerator\Runtime\Wire('ported-network')]
     public string $portedNetwork;
     /**
      * If the number is currently roaming, the ISO 2-letter country code of the roaming in country
      */
+    #[\SDKGenerator\Runtime\Wire('roaming-country-code')]
     public string $roamingCountryCode;
 
     protected function assignMember(string $name, mixed $value): void

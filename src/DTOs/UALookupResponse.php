@@ -35,107 +35,80 @@ final class UALookupResponse extends \SDKGenerator\Runtime\DTO
         'versionMajor',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'browser-engine' => 'browserEngine',
-        'browser-release' => 'browserRelease',
-        'device-brand' => 'deviceBrand',
-        'device-height-px' => 'deviceHeightPx',
-        'device-model' => 'deviceModel',
-        'device-model-code' => 'deviceModelCode',
-        'device-pixel-ratio' => 'devicePixelRatio',
-        'device-ppi' => 'devicePpi',
-        'device-price' => 'devicePrice',
-        'device-release' => 'deviceRelease',
-        'device-resolution' => 'deviceResolution',
-        'device-width-px' => 'deviceWidthPx',
-        'is-mobile' => 'isMobile',
-        'is-webview' => 'isWebview',
-        'os-family' => 'osFamily',
-        'os-version' => 'osVersion',
-        'os-version-major' => 'osVersionMajor',
-        'version-major' => 'versionMajor',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'browserEngine' => 'browser-engine',
-        'browserRelease' => 'browser-release',
-        'deviceBrand' => 'device-brand',
-        'deviceHeightPx' => 'device-height-px',
-        'deviceModel' => 'device-model',
-        'deviceModelCode' => 'device-model-code',
-        'devicePixelRatio' => 'device-pixel-ratio',
-        'devicePpi' => 'device-ppi',
-        'devicePrice' => 'device-price',
-        'deviceRelease' => 'device-release',
-        'deviceResolution' => 'device-resolution',
-        'deviceWidthPx' => 'device-width-px',
-        'isMobile' => 'is-mobile',
-        'isWebview' => 'is-webview',
-        'osFamily' => 'os-family',
-        'osVersion' => 'os-version',
-        'osVersionMajor' => 'os-version-major',
-        'versionMajor' => 'version-major',
-    ];
-
     /**
      * If the client is a web browser which underlying browser engine does it use
      */
+    #[\SDKGenerator\Runtime\Wire('browser-engine')]
     public string $browserEngine;
     /**
      * If the client is a web browser which year was this browser version released
      */
+    #[\SDKGenerator\Runtime\Wire('browser-release')]
     public string $browserRelease;
     /**
      * The device brand / manufacturer
      */
+    #[\SDKGenerator\Runtime\Wire('device-brand')]
     public string $deviceBrand;
     /**
      * The device display height in CSS 'px'
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('device-height-px')]
     public float $deviceHeightPx;
     /**
      * The device model
      */
+    #[\SDKGenerator\Runtime\Wire('device-model')]
     public string $deviceModel;
     /**
      * The device model code
      */
+    #[\SDKGenerator\Runtime\Wire('device-model-code')]
     public string $deviceModelCode;
     /**
      * The device display pixel ratio (the ratio of the resolution in physical pixels to the resolution in CSS pixels)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('device-pixel-ratio')]
     public float $devicePixelRatio;
     /**
      * The device display PPI (pixels per inch)
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('device-ppi')]
     public float $devicePpi;
     /**
      * The average device price on release in USD
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('device-price')]
     public float $devicePrice;
     /**
      * The year when this device model was released
      */
+    #[\SDKGenerator\Runtime\Wire('device-release')]
     public string $deviceRelease;
     /**
      * The device display resolution in physical pixels (e.g. 720x1280)
      */
+    #[\SDKGenerator\Runtime\Wire('device-resolution')]
     public string $deviceResolution;
     /**
      * The device display width in CSS 'px'
      * Format: double
      */
+    #[\SDKGenerator\Runtime\Wire('device-width-px')]
     public float $deviceWidthPx;
     /**
      * Is this a mobile device (e.g. a phone or tablet)
      */
+    #[\SDKGenerator\Runtime\Wire('is-mobile')]
     public bool $isMobile;
     /**
      * Is this a WebView / embedded software client
      */
+    #[\SDKGenerator\Runtime\Wire('is-webview')]
     public bool $isWebview;
     /**
      * The client software name
@@ -148,14 +121,17 @@ final class UALookupResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The operating system family. The major OS families are: Android, Windows, macOS, iOS, Linux
      */
+    #[\SDKGenerator\Runtime\Wire('os-family')]
     public string $osFamily;
     /**
      * The operating system full version
      */
+    #[\SDKGenerator\Runtime\Wire('os-version')]
     public string $osVersion;
     /**
      * The operating system major version
      */
+    #[\SDKGenerator\Runtime\Wire('os-version-major')]
     public string $osVersionMajor;
     /**
      * The user agent type, possible values are: <br> <ul> <li>desktop</li> <li>phone</li> <li>tablet</li> <li>wearable</li> <li>tv</li> <li>console</li> <li>email</li> <li>library</li> <li>robot</li> <li>unknown</li> </ul>
@@ -172,6 +148,7 @@ final class UALookupResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The client software major version
      */
+    #[\SDKGenerator\Runtime\Wire('version-major')]
     public string $versionMajor;
 
     protected function assignMember(string $name, mixed $value): void

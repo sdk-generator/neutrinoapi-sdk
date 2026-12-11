@@ -9,21 +9,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'ip',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ip' => 'ip',
-            'reverse-lookup' => 'reverseLookup',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'reverse-lookup' => 'reverseLookup',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'reverseLookup' => 'reverse-lookup',
-    ];
 
     public string $ip;
+    #[\SDKGenerator\Runtime\Wire('reverse-lookup')]
     public ?bool $reverseLookup;
 
     public function __construct(string $ip, bool|null|\SDKGenerator\Runtime\Omitted $reverseLookup = \SDKGenerator\Runtime\Omitted::Value)
