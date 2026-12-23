@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, UALookupResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, UALookupResponse};
 use \NeutrinoAPISDK\Query\UALookupQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

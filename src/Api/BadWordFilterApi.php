@@ -4,14 +4,15 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, BadWordFilterBody, BadWordFilterResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, BadWordFilterResponse};
+use \NeutrinoAPISDK\DTOs\BadWordFilter\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class BadWordFilterApi extends NeutrinoAPISDK
 {
     public static function post(
-        BadWordFilterBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): BadWordFilterResponse|APIError|null {
         /** @var BadWordFilterResponse|APIError|null $result */

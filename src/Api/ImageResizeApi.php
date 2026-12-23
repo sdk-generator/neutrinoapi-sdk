@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, ImageResizeBody};
+use \NeutrinoAPISDK\DTOs\APIError;
+use \NeutrinoAPISDK\DTOs\ImageResize\Post;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -12,7 +13,7 @@ use \SDKRuntime\Connector;
 final class ImageResizeApi extends NeutrinoAPISDK
 {
     public static function post(
-        ImageResizeBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): ResponseInterface|APIError|null {
         /** @var ResponseInterface|APIError|null $result */

@@ -11,6 +11,10 @@
 
 > Unofficial. Not affiliated with, endorsed by or supported by Neutrino API. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`Post`](docs/OPERATIONS.md#dto-imports) from `NeutrinoAPISDK\DTOs\QrCode`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - Typed request parameters with the defaults and enumerations of each service.

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, EmailValidateResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, EmailValidateResponse};
 use \NeutrinoAPISDK\Query\EmailFixTyposQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

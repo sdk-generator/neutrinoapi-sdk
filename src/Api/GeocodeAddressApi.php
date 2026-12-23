@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, GeocodeAddressResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, GeocodeAddressResponse};
 use \NeutrinoAPISDK\Query\GeocodeAddressQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

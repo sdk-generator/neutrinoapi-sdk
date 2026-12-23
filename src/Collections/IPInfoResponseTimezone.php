@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\Collections;
 
-use \NeutrinoAPISDK\DTO\Timezone;
+use \NeutrinoAPISDK\DTOs\Timezone;
 use \TypedArray\TypedMap;
 
 final class IPInfoResponseTimezone extends TypedMap

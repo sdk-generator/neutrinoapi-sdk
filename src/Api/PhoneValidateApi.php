@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, PhoneValidateResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, PhoneValidateResponse};
 use \NeutrinoAPISDK\Query\PhoneValidateQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

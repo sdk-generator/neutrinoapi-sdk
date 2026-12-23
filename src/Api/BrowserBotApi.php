@@ -4,14 +4,15 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, BrowserBotBody, BrowserBotResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, BrowserBotResponse};
+use \NeutrinoAPISDK\DTOs\BrowserBot\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class BrowserBotApi extends NeutrinoAPISDK
 {
     public static function post(
-        BrowserBotBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): BrowserBotResponse|APIError|null {
         /** @var BrowserBotResponse|APIError|null $result */

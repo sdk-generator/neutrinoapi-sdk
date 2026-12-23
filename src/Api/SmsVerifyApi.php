@@ -4,14 +4,15 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, SMSVerifyBody, SMSVerifyResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, SMSVerifyResponse};
+use \NeutrinoAPISDK\DTOs\SmsVerify\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class SmsVerifyApi extends NeutrinoAPISDK
 {
     public static function post(
-        SMSVerifyBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): SMSVerifyResponse|APIError|null {
         /** @var SMSVerifyResponse|APIError|null $result */

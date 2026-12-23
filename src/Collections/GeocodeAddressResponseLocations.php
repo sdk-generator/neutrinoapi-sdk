@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\Collections;
 
-use \NeutrinoAPISDK\DTO\Location;
+use \NeutrinoAPISDK\DTOs\Location;
 use \TypedArray\TypedCollection;
 
 final class GeocodeAddressResponseLocations extends TypedCollection

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, BINLookupResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, BINLookupResponse};
 use \NeutrinoAPISDK\Query\BINLookupQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

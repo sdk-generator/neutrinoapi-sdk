@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, IPBlocklistResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, IPBlocklistResponse};
 use \NeutrinoAPISDK\Query\IPBlocklistQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, HostReputationResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, HostReputationResponse};
 use \NeutrinoAPISDK\Query\HostReputationQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

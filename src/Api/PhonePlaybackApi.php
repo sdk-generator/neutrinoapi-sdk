@@ -4,14 +4,15 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, PhonePlaybackBody, PhonePlaybackResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, PhonePlaybackResponse};
+use \NeutrinoAPISDK\DTOs\PhonePlayback\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class PhonePlaybackApi extends NeutrinoAPISDK
 {
     public static function post(
-        PhonePlaybackBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PhonePlaybackResponse|APIError|null {
         /** @var PhonePlaybackResponse|APIError|null $result */

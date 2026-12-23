@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, GeocodeReverseResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, GeocodeReverseResponse};
 use \NeutrinoAPISDK\Query\GeocodeReverseQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

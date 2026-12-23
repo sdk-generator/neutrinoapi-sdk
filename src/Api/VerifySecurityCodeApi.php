@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, VerifySecurityCodeResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, VerifySecurityCodeResponse};
 use \NeutrinoAPISDK\Query\VerifySecurityCodeQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

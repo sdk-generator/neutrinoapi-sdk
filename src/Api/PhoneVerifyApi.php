@@ -4,14 +4,15 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, PhoneVerifyBody, PhoneVerifyResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, PhoneVerifyResponse};
+use \NeutrinoAPISDK\DTOs\PhoneVerify\Post;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class PhoneVerifyApi extends NeutrinoAPISDK
 {
     public static function post(
-        PhoneVerifyBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PhoneVerifyResponse|APIError|null {
         /** @var PhoneVerifyResponse|APIError|null $result */

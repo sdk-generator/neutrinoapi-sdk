@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, URLInfoResponse};
+use \NeutrinoAPISDK\DTOs\{APIError, URLInfoResponse};
 use \NeutrinoAPISDK\Query\URLInfoQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\{APIError, ImageWatermarkBody};
+use \NeutrinoAPISDK\DTOs\APIError;
+use \NeutrinoAPISDK\DTOs\ImageWatermark\Post;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -12,7 +13,7 @@ use \SDKRuntime\Connector;
 final class ImageWatermarkApi extends NeutrinoAPISDK
 {
     public static function post(
-        ImageWatermarkBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): ResponseInterface|APIError|null {
         /** @var ResponseInterface|APIError|null $result */

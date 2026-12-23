@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
-use \NeutrinoAPISDK\DTO\APIError;
+use \NeutrinoAPISDK\DTOs\APIError;
 use \NeutrinoAPISDK\Query\IPBlocklistDownloadQuery;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
