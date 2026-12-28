@@ -4,19 +4,25 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use NeutrinoAPISDK\Configuration;
-use NeutrinoAPISDK\NeutrinoAPISDK;
-use NeutrinoAPISDK\Params\Query\EmailValidate\Get as EmailParams;
-use NeutrinoAPISDK\EmailValidate;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+use \NeutrinoAPISDK\Api\EmailValidateApi;
+use \NeutrinoAPISDK\DTOs\EmailValidateResponse;
+use \NeutrinoAPISDK\Query\EmailValidate\Get as EmailQuery;
+use \SDKClient\Authentication\{ApiKey, Security};
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials([
-    'user-id' => getenv('NEUTRINO_USER_ID') ?: '',
-    'api-key' => getenv('NEUTRINO_API_KEY') ?: '',
-]);
-NeutrinoAPISDK::configure($configuration);
+$user = getenv('NEUTRINO_USER_ID') ?: throw new RuntimeException('Set NEUTRINO_USER_ID.');
+$key = getenv('NEUTRINO_API_KEY') ?: throw new RuntimeException('Set NEUTRINO_API_KEY.');
+$connector = new Connector(
+    EmailValidateApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security([
+        'user-id' => ApiKey::header('user-id', $user),
+        'api-key' => ApiKey::header('api-key', $key),
+    ]),
+);
 
-$result = EmailValidate::get(new EmailParams(email: 'someone@example.com', fixTypos: true));
-
-echo json_encode($result), "\n";
+$query = new EmailQuery(['email' => 'someone@example.com', 'fixTypos' => true]);
+$answer = EmailValidateApi::get($query, connector: $connector);
+if ($answer instanceof EmailValidateResponse) {
+    echo $answer->valid ? "Valid\n" : "Invalid\n";
+}
