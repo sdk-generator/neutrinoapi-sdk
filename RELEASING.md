@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- Generate `src/` from the API contract with `sdk-generator 4.0.0`. The SDK requires `sdk-generator/sdk-runtime ^3.0.0` (namespace `SDKGenerator\Runtime`).
+- Generate `src/` with [SDK Generator 6.0.0](https://github.com/sdk-generator/sdk-generator/tree/v6.0.0) from the pinned contract. Confirm that `sdk-generator/sdk-runtime ^5.0`, `sdk-generator/sdk-client ^0.2.0` and `sdk-generator/typed-array ^2.0` are available from Packagist.
 - The SDK has been checked against its contract; run it against the live service with test credentials before relying on it, and record what was checked in `CHANGELOG.md`.
 
 ## Publishing

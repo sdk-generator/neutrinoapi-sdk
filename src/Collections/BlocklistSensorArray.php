@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace NeutrinoAPISDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\NeutrinoAPISDK\DTOs\BlocklistSensor> */
-final class BlocklistSensorArray extends \TypedArray\TypedArray
+use \NeutrinoAPISDK\DTOs\BlocklistSensor;
+use \TypedArray\TypedCollection;
+
+final class BlocklistSensorArray extends TypedCollection
 {
-    protected string $expected_type = \NeutrinoAPISDK\DTOs\BlocklistSensor::class;
+    protected BlocklistSensor $type;
 }

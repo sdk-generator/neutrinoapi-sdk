@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace NeutrinoAPISDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\NeutrinoAPISDK\DTOs\Blacklist> */
-final class BlacklistArray extends \TypedArray\TypedArray
+use \NeutrinoAPISDK\DTOs\Blacklist;
+use \TypedArray\TypedCollection;
+
+final class BlacklistArray extends TypedCollection
 {
-    protected string $expected_type = \NeutrinoAPISDK\DTOs\Blacklist::class;
+    protected Blacklist $type;
 }
