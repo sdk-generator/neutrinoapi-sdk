@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\GeocodeAddress;
 
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Request\QueryParams;
 
-final class GeocodeAddressQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $address;
 

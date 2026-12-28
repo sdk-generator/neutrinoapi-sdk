@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\DTOs;
 
-use \NeutrinoAPISDK\Collections\IPInfoResponseTimezone;
+use \NeutrinoAPISDK\Collections\IPInfoResponse\Timezone;
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -58,7 +58,7 @@ final class IPInfoResponse extends DTO
     public string $regionCode;
 
     #[Required]
-    public IPInfoResponseTimezone $timezone;
+    public Timezone $timezone;
 
     #[Required]
     public bool $valid;

@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\GeocodeReverse;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
-final class GeocodeReverseQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('language-code')]
     public string $languageCode;

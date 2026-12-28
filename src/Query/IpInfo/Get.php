@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\IpInfo;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
-final class IPBlocklistQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Required]
     public string $ip;
 
-    #[Wire('vpn-lookup')]
-    public bool $vpnLookup;
+    #[Wire('reverse-lookup')]
+    public bool $reverseLookup;
 }

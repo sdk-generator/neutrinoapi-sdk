@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, VerifySecurityCodeResponse};
-use \NeutrinoAPISDK\Query\VerifySecurityCodeQuery;
+use \NeutrinoAPISDK\Query\VerifySecurityCode\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class VerifySecurityCodeApi extends NeutrinoAPISDK
 {
     public static function get(
-        VerifySecurityCodeQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): VerifySecurityCodeResponse|APIError|null {
         /** @var VerifySecurityCodeResponse|APIError|null $result */

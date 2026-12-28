@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, ConvertResponse};
-use \NeutrinoAPISDK\Query\ConvertQuery;
+use \NeutrinoAPISDK\Query\Convert\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ConvertApi extends NeutrinoAPISDK
 {
     public static function get(
-        ConvertQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): ConvertResponse|APIError|null {
         /** @var ConvertResponse|APIError|null $result */

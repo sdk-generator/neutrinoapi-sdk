@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, GeocodeReverseResponse};
-use \NeutrinoAPISDK\Query\GeocodeReverseQuery;
+use \NeutrinoAPISDK\Query\GeocodeReverse\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class GeocodeReverseApi extends NeutrinoAPISDK
 {
     public static function get(
-        GeocodeReverseQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): GeocodeReverseResponse|APIError|null {
         /** @var GeocodeReverseResponse|APIError|null $result */

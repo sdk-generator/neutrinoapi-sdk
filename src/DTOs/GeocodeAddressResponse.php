@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\DTOs;
 
-use \NeutrinoAPISDK\Collections\GeocodeAddressResponseLocations;
+use \NeutrinoAPISDK\Collections\LocationArray;
 use \SDKRuntime\Attributes\{Format, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class GeocodeAddressResponse extends DTO
     public int $found;
 
     #[Required]
-    public GeocodeAddressResponseLocations $locations;
+    public LocationArray $locations;
 }

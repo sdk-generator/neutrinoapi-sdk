@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, HLRLookupResponse};
-use \NeutrinoAPISDK\Query\HLRLookupQuery;
+use \NeutrinoAPISDK\Query\HlrLookup\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class HlrLookupApi extends NeutrinoAPISDK
 {
     public static function get(
-        HLRLookupQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): HLRLookupResponse|APIError|null {
         /** @var HLRLookupResponse|APIError|null $result */

@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\DTOs;
 
-use \NeutrinoAPISDK\Collections\{GeocodeReverseResponseTimezone, StringMap, Strings};
+use \NeutrinoAPISDK\Collections\{StringMap, Strings};
+use \NeutrinoAPISDK\Collections\GeocodeReverseResponse\Timezone;
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -58,5 +59,5 @@ final class GeocodeReverseResponse extends DTO
     public string $state;
 
     #[Required]
-    public GeocodeReverseResponseTimezone $timezone;
+    public Timezone $timezone;
 }

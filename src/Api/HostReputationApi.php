@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, HostReputationResponse};
-use \NeutrinoAPISDK\Query\HostReputationQuery;
+use \NeutrinoAPISDK\Query\HostReputation\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class HostReputationApi extends NeutrinoAPISDK
 {
     public static function get(
-        HostReputationQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): HostReputationResponse|APIError|null {
         /** @var HostReputationResponse|APIError|null $result */

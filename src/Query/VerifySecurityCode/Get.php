@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\VerifySecurityCode;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
-final class VerifySecurityCodeQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('limit-by')]
     public string $limitBy;

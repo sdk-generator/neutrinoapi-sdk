@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, IPBlocklistResponse};
-use \NeutrinoAPISDK\Query\IPBlocklistQuery;
+use \NeutrinoAPISDK\Query\IpBlocklist\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class IpBlocklistApi extends NeutrinoAPISDK
 {
     public static function get(
-        IPBlocklistQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): IPBlocklistResponse|APIError|null {
         /** @var IPBlocklistResponse|APIError|null $result */

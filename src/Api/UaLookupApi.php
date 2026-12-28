@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, UALookupResponse};
-use \NeutrinoAPISDK\Query\UALookupQuery;
+use \NeutrinoAPISDK\Query\UaLookup\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class UaLookupApi extends NeutrinoAPISDK
 {
     public static function get(
-        UALookupQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): UALookupResponse|APIError|null {
         /** @var UALookupResponse|APIError|null $result */

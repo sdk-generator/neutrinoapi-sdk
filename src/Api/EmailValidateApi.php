@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, EmailValidateResponse};
-use \NeutrinoAPISDK\Query\EmailFixTyposQuery;
+use \NeutrinoAPISDK\Query\EmailValidate\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class EmailValidateApi extends NeutrinoAPISDK
 {
     public static function get(
-        EmailFixTyposQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): EmailValidateResponse|APIError|null {
         /** @var EmailValidateResponse|APIError|null $result */

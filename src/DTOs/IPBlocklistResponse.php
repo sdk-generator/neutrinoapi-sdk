@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\DTOs;
 
-use \NeutrinoAPISDK\Collections\{IPBlocklistResponseSensors, Strings};
+use \NeutrinoAPISDK\Collections\{BlocklistSensorArray, Strings};
 use \SDKRuntime\Attributes\{Format, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -61,5 +61,5 @@ final class IPBlocklistResponse extends DTO
     public int $listCount;
 
     #[Required]
-    public IPBlocklistResponseSensors $sensors;
+    public BlocklistSensorArray $sensors;
 }

@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\IpBlocklistDownload;
 
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Request\QueryParams;
 
-final class IPBlocklistDownloadQuery extends QueryParams
+final class Get extends QueryParams
 {
     public bool $cidr;
 

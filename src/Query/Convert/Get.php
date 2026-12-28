@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\Convert;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
-final class ConvertQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('from-type'), Required]
     public string $fromType;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\DTOs;
 
-use \NeutrinoAPISDK\Collections\HostReputationResponseLists;
+use \NeutrinoAPISDK\Collections\BlacklistArray;
 use \SDKRuntime\Attributes\{Format, Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -19,5 +19,5 @@ final class HostReputationResponse extends DTO
     public int $listCount;
 
     #[Required]
-    public HostReputationResponseLists $lists;
+    public BlacklistArray $lists;
 }

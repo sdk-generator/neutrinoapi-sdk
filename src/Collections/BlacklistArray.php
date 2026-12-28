@@ -6,7 +6,7 @@ namespace NeutrinoAPISDK\Collections;
 use \NeutrinoAPISDK\DTOs\Blacklist;
 use \TypedArray\TypedCollection;
 
-final class HostReputationResponseLists extends TypedCollection
+final class BlacklistArray extends TypedCollection
 {
     protected Blacklist $type;
 }

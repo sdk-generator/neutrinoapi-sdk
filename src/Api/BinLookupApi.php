@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, BINLookupResponse};
-use \NeutrinoAPISDK\Query\BINLookupQuery;
+use \NeutrinoAPISDK\Query\BinLookup\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class BinLookupApi extends NeutrinoAPISDK
 {
     public static function get(
-        BINLookupQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): BINLookupResponse|APIError|null {
         /** @var BINLookupResponse|APIError|null $result */

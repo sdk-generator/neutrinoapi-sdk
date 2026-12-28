@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\UaLookup;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
-final class UALookupQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('device-brand')]
     public string $deviceBrand;

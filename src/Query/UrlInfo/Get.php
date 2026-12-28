@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\UrlInfo;
 
 use \SDKRuntime\Attributes\{Format, Required, Wire};
 use \SDKRuntime\Request\QueryParams;
 
-final class URLInfoQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('fetch-content')]
     public bool $fetchContent;

@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace NeutrinoAPISDK\Query;
+namespace NeutrinoAPISDK\Query\BinListDownload;
 
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Request\QueryParams;
 
-final class BINListDownloadQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('include-8digit')]
     public bool $include8digit;

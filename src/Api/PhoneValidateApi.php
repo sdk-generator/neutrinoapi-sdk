@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, PhoneValidateResponse};
-use \NeutrinoAPISDK\Query\PhoneValidateQuery;
+use \NeutrinoAPISDK\Query\PhoneValidate\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class PhoneValidateApi extends NeutrinoAPISDK
 {
     public static function get(
-        PhoneValidateQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): PhoneValidateResponse|APIError|null {
         /** @var PhoneValidateResponse|APIError|null $result */

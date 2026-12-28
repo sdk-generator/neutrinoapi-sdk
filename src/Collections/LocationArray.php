@@ -6,7 +6,7 @@ namespace NeutrinoAPISDK\Collections;
 use \NeutrinoAPISDK\DTOs\Location;
 use \TypedArray\TypedCollection;
 
-final class GeocodeAddressResponseLocations extends TypedCollection
+final class LocationArray extends TypedCollection
 {
     protected Location $type;
 }

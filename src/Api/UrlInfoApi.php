@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, URLInfoResponse};
-use \NeutrinoAPISDK\Query\URLInfoQuery;
+use \NeutrinoAPISDK\Query\UrlInfo\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class UrlInfoApi extends NeutrinoAPISDK
 {
     public static function get(
-        URLInfoQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): URLInfoResponse|APIError|null {
         /** @var URLInfoResponse|APIError|null $result */

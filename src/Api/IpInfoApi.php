@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, IPInfoResponse};
-use \NeutrinoAPISDK\Query\IPInfoQuery;
+use \NeutrinoAPISDK\Query\IpInfo\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class IpInfoApi extends NeutrinoAPISDK
 {
     public static function get(
-        IPInfoQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): IPInfoResponse|APIError|null {
         /** @var IPInfoResponse|APIError|null $result */

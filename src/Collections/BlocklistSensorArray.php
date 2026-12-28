@@ -6,7 +6,7 @@ namespace NeutrinoAPISDK\Collections;
 use \NeutrinoAPISDK\DTOs\BlocklistSensor;
 use \TypedArray\TypedCollection;
 
-final class IPBlocklistResponseSensors extends TypedCollection
+final class BlocklistSensorArray extends TypedCollection
 {
     protected BlocklistSensor $type;
 }

@@ -5,14 +5,14 @@ namespace NeutrinoAPISDK\Api;
 
 use \NeutrinoAPISDK\NeutrinoAPISDK;
 use \NeutrinoAPISDK\DTOs\{APIError, IPProbeResponse};
-use \NeutrinoAPISDK\Query\IPProbeQuery;
+use \NeutrinoAPISDK\Query\IpProbe\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class IpProbeApi extends NeutrinoAPISDK
 {
     public static function get(
-        IPProbeQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): IPProbeResponse|APIError|null {
         /** @var IPProbeResponse|APIError|null $result */

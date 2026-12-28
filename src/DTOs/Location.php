@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 namespace NeutrinoAPISDK\DTOs;
 
-use \NeutrinoAPISDK\Collections\{LocationTimezone, StringMap, Strings};
+use \NeutrinoAPISDK\Collections\{StringMap, Strings};
+use \NeutrinoAPISDK\Collections\Location\Timezone;
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -55,5 +56,5 @@ final class Location extends DTO
     public string $state;
 
     #[Required]
-    public LocationTimezone $timezone;
+    public Timezone $timezone;
 }
